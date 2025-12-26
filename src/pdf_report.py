@@ -29,7 +29,7 @@ def create_pdf_report(kpi_df, output_pdf):
     }
 
     with PdfPages(output_pdf) as pdf:
-        # صفحه عنوان
+
         plt.figure(figsize=(8, 6))
         plt.text(0.5, 0.5, "Manufacturing KPI Report", fontsize=24, ha='center')
         plt.axis('off')
@@ -42,7 +42,7 @@ def create_pdf_report(kpi_df, output_pdf):
                 continue
 
             values = kpi_df[valid_cols].mean()
-            values = values[values > 0]  # برای Pie
+            values = values[values > 0]
 
             # Bar chart
             plt.figure(figsize=(10, 6))

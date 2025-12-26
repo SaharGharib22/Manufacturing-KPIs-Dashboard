@@ -6,7 +6,6 @@ from openpyxl.formatting.rule import CellIsRule
 def build_dashboard(output_path):
     wb = load_workbook(output_path)
 
-    # ====== داشبورد summary ======
     if "Dashboard" in wb.sheetnames:
         del wb["Dashboard"]
     summary_ws = wb.create_sheet("Dashboard", 0)
@@ -34,7 +33,6 @@ def build_dashboard(output_path):
         summary_ws[f"B{row}"] = avg_value
         row += 1
 
-    # Conditional formatting برای summary
     green = PatternFill(start_color="C6EFCE", fill_type="solid")
     yellow = PatternFill(start_color="FFEB9C", fill_type="solid")
     red = PatternFill(start_color="FFC7CE", fill_type="solid")
@@ -55,7 +53,6 @@ def build_dashboard(output_path):
     summary_ws.column_dimensions["A"].width = 30
     summary_ws.column_dimensions["B"].width = 15
 
-    # ====== نمودارها برای هر شیت KPI ======
     for sheet_name in wb.sheetnames:
         if sheet_name in ["Dashboard", "RawData", "Executive_Summary"]:
             continue
@@ -73,7 +70,6 @@ def build_dashboard(output_path):
         categories = Reference(ws, min_col=1, min_row=2, max_row=ws.max_row)
         chart.set_categories(categories)
 
-        # رنگ هر Bar بر اساس مقدار
         for i, row in enumerate(range(2, ws.max_row+1)):
             for col in range(2, ws.max_column+1):
                 cell = ws.cell(row=row, column=col)

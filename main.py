@@ -72,19 +72,15 @@ def main():
     input_path = "data/manufacturing_input.xlsx"
     output_path = "outputs/manufacturing_kpis.xlsx"
 
-    # خواندن داده‌ها
     df = pd.read_excel(input_path, sheet_name="RawData")
     df = convert_numeric(df)
 
-    # محاسبه KPIها
     kpi_df = calculate_kpis(df)
 
-    # ذخیره raw data و KPIها
     with pd.ExcelWriter(output_path, engine="openpyxl") as writer:
         df.to_excel(writer, sheet_name="RawData", index=False)
         kpi_df.to_excel(writer, sheet_name="KPIs", index=False)
 
-    # تنظیم خودکار عرض ستون‌ها
     from openpyxl import load_workbook
     wb = load_workbook(output_path)
     for ws in wb.worksheets:
@@ -93,10 +89,8 @@ def main():
             ws.column_dimensions[col[0].column_letter].width = max_length + 2
     wb.save(output_path)
 
-    # ایجاد داشبورد با نمودارها
     build_dashboard(output_path, kpi_df)
 
-    # ایجاد PDF
     create_pdf_report(kpi_df, output_pdf="outputs/manufacturing_kpis_report.pdf")
 
     print("✅ KPI Excel with Dashboard and PDF report created successfully!")

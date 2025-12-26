@@ -1,4 +1,3 @@
-
 from src.kpi_functions import *
 from src.utils import validate_columns
 
