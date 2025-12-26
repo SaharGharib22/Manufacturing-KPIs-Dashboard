@@ -9,8 +9,6 @@ def safe_divide(a, b):
 def machine_utilization(run_time, available_time):
     return safe_divide(run_time, available_time)
 
-
-
 # Productivity & Efficiency KPIs:
 # ===============================
 def availability(run_time, planned_production_time):
